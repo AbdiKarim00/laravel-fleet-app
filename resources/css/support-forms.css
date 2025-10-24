@@ -1,0 +1,148 @@
+/* Support Pages - Enhanced Form Readability */
+
+/* Ensure all form elements in support pages are fully opaque and readable */
+.support-page input,
+.support-page select,
+.support-page textarea,
+.support-page [role="combobox"],
+.support-page [data-radix-select-trigger] {
+  background-color: #ffffff !important;
+  opacity: 1 !important;
+  border: 1px solid #d1d5db !important;
+  color: #111827 !important;
+  font-weight: 400 !important;
+}
+
+.support-page input:focus,
+.support-page select:focus,
+.support-page textarea:focus,
+.support-page [role="combobox"]:focus,
+.support-page [data-radix-select-trigger]:focus {
+  background-color: #ffffff !important;
+  border-color: #0b5d4c !important;
+  box-shadow: 0 0 0 2px rgba(11, 93, 76, 0.1) !important;
+  opacity: 1 !important;
+}
+
+.support-page input::placeholder,
+.support-page textarea::placeholder {
+  color: #6b7280 !important;
+  opacity: 0.8 !important;
+}
+
+/* Select dropdown content */
+.support-page [data-radix-select-content] {
+  background-color: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+  opacity: 1 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.support-page [data-radix-select-item] {
+  background-color: transparent !important;
+  opacity: 1 !important;
+  color: #111827 !important;
+}
+
+.support-page [data-radix-select-item]:hover,
+.support-page [data-radix-select-item][data-highlighted] {
+  background-color: #f3f4f6 !important;
+  opacity: 1 !important;
+}
+
+.support-page [data-radix-select-item][data-state="checked"] {
+  background-color: #0b5d4c !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* Labels should always be visible */
+.support-page label {
+  color: #374151 !important;
+  font-weight: 500 !important;
+  opacity: 1 !important;
+}
+
+/* Cards and containers */
+.support-page .card,
+.support-page [class*="card"] {
+  background-color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* Buttons */
+.support-page button {
+  opacity: 1 !important;
+}
+
+.support-page button:disabled {
+  opacity: 0.6 !important;
+}
+
+/* Table elements */
+.support-page table,
+.support-page th,
+.support-page td {
+  background-color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+.support-page th {
+  background-color: #f9fafb !important;
+  color: #374151 !important;
+  font-weight: 600 !important;
+}
+
+.support-page td {
+  color: #111827 !important;
+}
+
+/* Ensure text readability */
+.support-page .text-muted-foreground {
+  color: #6b7280 !important;
+  opacity: 1 !important;
+}
+
+.support-page .text-sm {
+  opacity: 1 !important;
+}
+
+/* Fix any shadcn/ui transparency issues */
+.support-page [data-radix-dialog-content] {
+  background-color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+.support-page [data-radix-popover-content] {
+  background-color: #ffffff !important;
+  opacity: 1 !important;
+  border: 1px solid #d1d5db !important;
+}
+
+/* Checkbox and radio inputs */
+.support-page input[type="checkbox"],
+.support-page input[type="radio"] {
+  opacity: 1 !important;
+}
+
+/* Loading states should still be visible */
+.support-page .loading {
+  opacity: 0.7 !important;
+}
+
+/* High contrast support */
+@media (prefers-contrast: high) {
+  .support-page input,
+  .support-page select,
+  .support-page textarea {
+    border-width: 2px !important;
+    border-color: #000000 !important;
+  }
+  
+  .support-page input:focus,
+  .support-page select:focus,
+  .support-page textarea:focus {
+    border-color: #0b5d4c !important;
+    box-shadow: 0 0 0 3px rgba(11, 93, 76, 0.3) !important;
+  }
+}

@@ -1,0 +1,36 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "🔍 Running pre-commit checks..."
+
+# Check if we're on main/master branch
+branch=$(git rev-parse --abbrev-ref HEAD)
+if [ "$branch" = "main" ] || [ "$branch" = "master" ]; then
+    echo "⚠️  Warning: You're committing directly to $branch branch"
+    echo "Consider using a feature branch for development"
+fi
+
+# Run lint-staged
+echo "🧹 Running lint-staged..."
+if ! npx lint-staged; then
+    echo "❌ Lint-staged checks failed!"
+    exit 1
+fi
+
+# Check for large files
+echo "📏 Checking for large files..."
+large_files=$(git diff --cached --name-only | xargs ls -la 2>/dev/null | awk '$5 > 1048576 {print $9 " (" $5 " bytes)"}')
+if [ -n "$large_files" ]; then
+    echo "⚠️  Warning: Large files detected:"
+    echo "$large_files"
+    echo "Consider using Git LFS for large files"
+fi
+
+# Check for secrets/sensitive data
+echo "🔒 Checking for potential secrets..."
+if git diff --cached --name-only | xargs grep -l "password\|secret\|key\|token" 2>/dev/null | grep -v ".env.example\|test\|spec"; then
+    echo "⚠️  Warning: Potential secrets detected in staged files"
+    echo "Please review and ensure no sensitive data is being committed"
+fi
+
+echo "✅ Pre-commit checks completed!"

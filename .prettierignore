@@ -1,0 +1,8 @@
+node_modules
+dist
+public/build
+vendor
+storage
+bootstrap/cache
+.env
+*.log

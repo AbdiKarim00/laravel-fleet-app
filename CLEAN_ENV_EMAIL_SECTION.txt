@@ -1,0 +1,41 @@
+# Replace your current email section in .env with ONE of these options:
+
+# OPTION 1: Gmail SMTP (Replace with your actual Gmail credentials)
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=your-email@gmail.com
+MAIL_PASSWORD=your-app-password
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=your-email@gmail.com
+MAIL_FROM_NAME="Fleet Management System"
+
+# OR
+
+# OPTION 2: Mailtrap (Replace with your Mailtrap credentials)
+MAIL_MAILER=smtp
+MAIL_HOST=sandbox.smtp.mailtrap.io
+MAIL_PORT=2525
+MAIL_USERNAME=your-mailtrap-username
+MAIL_PASSWORD=your-mailtrap-password
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=noreply@fleetmanagement.com
+MAIL_FROM_NAME="Fleet Management System"
+
+# OR
+
+# OPTION 3: MailHog (Local development - install MailHog first)
+MAIL_MAILER=smtp
+MAIL_HOST=127.0.0.1
+MAIL_PORT=1025
+MAIL_USERNAME=null
+MAIL_PASSWORD=null
+MAIL_ENCRYPTION=null
+MAIL_FROM_ADDRESS=noreply@fleetmanagement.com
+MAIL_FROM_NAME="Fleet Management System"
+
+# Remove these duplicate/conflicting lines from your current .env:
+# MAIL_HOST=127.0.0.1
+# MAIL_PORT=2525
+# MAIL_FROM_ADDRESS="hello@example.com"
+# MAIL_FROM_NAME="${APP_NAME}"

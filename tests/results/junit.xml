@@ -1,0 +1,665 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\MaintenanceSchedulerTest" file="/Users/abu/Downloads/laravel-fleet-app/tests/Feature/MaintenanceSchedulerTest.php" tests="9" assertions="0" errors="9" failures="0" skipped="0" time="0.000000">
+    <testcase name="maintenance_scheduler_shows_service_providers_from_history" file="/Users/abu/Downloads/laravel-fleet-app/tests/Feature/MaintenanceSchedulerTest.php" line="213" class="Tests\Feature\MaintenanceSchedulerTest" classname="Tests.Feature.MaintenanceSchedulerTest" assertions="0" time="0.000000">
+      <error type="Illuminate\Database\QueryException">Tests\Feature\MaintenanceSchedulerTest::maintenance_scheduler_shows_service_providers_from_history
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 error in index service_provider_work_orders_status_index after drop column: no such column: status (Connection: sqlite, SQL: alter table "service_provider_work_orders" drop column "status")
+
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:824
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:778
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:559
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Blueprint.php:119
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php:618
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php:460
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:361
+/Users/abu/Downloads/laravel-fleet-app/database/migrations/2025_10_01_090353_enhance_service_provider_work_orders_table_for_completion_workflow.php:14
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:514
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:439
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:448
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:250
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php:41
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:809
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:250
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:210
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:137
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:116
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:666
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:109
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:88
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:36
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Util.php:43
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:35
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Container.php:780
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:211
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Command/Command.php:318
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:180
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:68
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:29
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php:81
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:36
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Util.php:43
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:35
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Container.php:780
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:211
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Command/Command.php:318
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:180
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:1074
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:341
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:192
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Application.php:165
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:426
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:450
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:653
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithConsole.php:87
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:101
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:84
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:25
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:207
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:44
+/Users/abu/Downloads/laravel-fleet-app/tests/Feature/MaintenanceSchedulerTest.php:23</error>
+    </testcase>
+    <testcase name="non_transport_officer_cannot_access_maintenance_scheduler" file="/Users/abu/Downloads/laravel-fleet-app/tests/Feature/MaintenanceSchedulerTest.php" line="179" class="Tests\Feature\MaintenanceSchedulerTest" classname="Tests.Feature.MaintenanceSchedulerTest" assertions="0" time="0.000000">
+      <error type="Illuminate\Database\QueryException">Tests\Feature\MaintenanceSchedulerTest::non_transport_officer_cannot_access_maintenance_scheduler
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 error in index service_provider_work_orders_status_index after drop column: no such column: status (Connection: sqlite, SQL: alter table "service_provider_work_orders" drop column "status")
+
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:824
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:778
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:559
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Blueprint.php:119
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php:618
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php:460
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:361
+/Users/abu/Downloads/laravel-fleet-app/database/migrations/2025_10_01_090353_enhance_service_provider_work_orders_table_for_completion_workflow.php:14
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:514
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:439
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:448
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:250
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php:41
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:809
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:250
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:210
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:137
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:116
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:666
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:109
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:88
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:36
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Util.php:43
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:35
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Container.php:780
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:211
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Command/Command.php:318
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:180
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:68
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:29
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php:81
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:36
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Util.php:43
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:35
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Container.php:780
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:211
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Command/Command.php:318
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:180
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:1074
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:341
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:192
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Application.php:165
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:426
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:450
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:653
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithConsole.php:87
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:101
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:84
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:25
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:207
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:44
+/Users/abu/Downloads/laravel-fleet-app/tests/Feature/MaintenanceSchedulerTest.php:23</error>
+      <system-out>Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_condition_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_pool_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_driver_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_vehicle_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_driver_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_status_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = drivers AND indexname = drivers_name_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = drivers AND indexname = drivers_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = requests AND indexname = requests_status_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = requests AND indexname = requests_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = users AND indexname = users_role_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = users AND indexname = users_active_idx)
+</system-out>
+    </testcase>
+    <testcase name="transport_officer_can_mark_maintenance_as_completed" file="/Users/abu/Downloads/laravel-fleet-app/tests/Feature/MaintenanceSchedulerTest.php" line="154" class="Tests\Feature\MaintenanceSchedulerTest" classname="Tests.Feature.MaintenanceSchedulerTest" assertions="0" time="0.000000">
+      <error type="Illuminate\Database\QueryException">Tests\Feature\MaintenanceSchedulerTest::transport_officer_can_mark_maintenance_as_completed
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 error in index service_provider_work_orders_status_index after drop column: no such column: status (Connection: sqlite, SQL: alter table "service_provider_work_orders" drop column "status")
+
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:824
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:778
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:559
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Blueprint.php:119
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php:618
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php:460
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:361
+/Users/abu/Downloads/laravel-fleet-app/database/migrations/2025_10_01_090353_enhance_service_provider_work_orders_table_for_completion_workflow.php:14
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:514
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:439
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:448
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:250
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php:41
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:809
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:250
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:210
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:137
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:116
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:666
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:109
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:88
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:36
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Util.php:43
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:35
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Container.php:780
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:211
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Command/Command.php:318
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:180
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:68
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:29
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php:81
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:36
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Util.php:43
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:35
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Container.php:780
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:211
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Command/Command.php:318
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:180
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:1074
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:341
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:192
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Application.php:165
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:426
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:450
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:653
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithConsole.php:87
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:101
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:84
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:25
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:207
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:44
+/Users/abu/Downloads/laravel-fleet-app/tests/Feature/MaintenanceSchedulerTest.php:23</error>
+      <system-out>Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_condition_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_pool_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_driver_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_vehicle_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_driver_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_status_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = drivers AND indexname = drivers_name_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = drivers AND indexname = drivers_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = requests AND indexname = requests_status_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = requests AND indexname = requests_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = users AND indexname = users_role_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = users AND indexname = users_active_idx)
+</system-out>
+    </testcase>
+    <testcase name="transport_officer_can_schedule_maintenance" file="/Users/abu/Downloads/laravel-fleet-app/tests/Feature/MaintenanceSchedulerTest.php" line="83" class="Tests\Feature\MaintenanceSchedulerTest" classname="Tests.Feature.MaintenanceSchedulerTest" assertions="0" time="0.000000">
+      <error type="Illuminate\Database\QueryException">Tests\Feature\MaintenanceSchedulerTest::transport_officer_can_schedule_maintenance
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 error in index service_provider_work_orders_status_index after drop column: no such column: status (Connection: sqlite, SQL: alter table "service_provider_work_orders" drop column "status")
+
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:824
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:778
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:559
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Blueprint.php:119
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php:618
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php:460
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:361
+/Users/abu/Downloads/laravel-fleet-app/database/migrations/2025_10_01_090353_enhance_service_provider_work_orders_table_for_completion_workflow.php:14
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:514
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:439
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:448
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:250
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php:41
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:809
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:250
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:210
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:137
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:116
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:666
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:109
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:88
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:36
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Util.php:43
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:35
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Container.php:780
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:211
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Command/Command.php:318
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:180
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:68
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:29
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php:81
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:36
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Util.php:43
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:35
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Container.php:780
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:211
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Command/Command.php:318
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:180
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:1074
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:341
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:192
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Application.php:165
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:426
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:450
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:653
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithConsole.php:87
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:101
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:84
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:25
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:207
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:44
+/Users/abu/Downloads/laravel-fleet-app/tests/Feature/MaintenanceSchedulerTest.php:23</error>
+      <system-out>Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_condition_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_pool_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_driver_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_vehicle_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_driver_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_status_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = drivers AND indexname = drivers_name_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = drivers AND indexname = drivers_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = requests AND indexname = requests_status_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = requests AND indexname = requests_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = users AND indexname = users_role_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = users AND indexname = users_active_idx)
+</system-out>
+    </testcase>
+    <testcase name="maintenance_scheduler_handles_vehicles_without_schedules" file="/Users/abu/Downloads/laravel-fleet-app/tests/Feature/MaintenanceSchedulerTest.php" line="192" class="Tests\Feature\MaintenanceSchedulerTest" classname="Tests.Feature.MaintenanceSchedulerTest" assertions="0" time="0.000000">
+      <error type="Illuminate\Database\QueryException">Tests\Feature\MaintenanceSchedulerTest::maintenance_scheduler_handles_vehicles_without_schedules
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 error in index service_provider_work_orders_status_index after drop column: no such column: status (Connection: sqlite, SQL: alter table "service_provider_work_orders" drop column "status")
+
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:824
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:778
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:559
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Blueprint.php:119
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php:618
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php:460
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:361
+/Users/abu/Downloads/laravel-fleet-app/database/migrations/2025_10_01_090353_enhance_service_provider_work_orders_table_for_completion_workflow.php:14
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:514
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:439
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:448
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:250
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php:41
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:809
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:250
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:210
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:137
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:116
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:666
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:109
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:88
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:36
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Util.php:43
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:35
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Container.php:780
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:211
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Command/Command.php:318
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:180
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:68
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:29
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php:81
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:36
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Util.php:43
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:35
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Container.php:780
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:211
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Command/Command.php:318
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:180
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:1074
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:341
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:192
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Application.php:165
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:426
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:450
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:653
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithConsole.php:87
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:101
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:84
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:25
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:207
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:44
+/Users/abu/Downloads/laravel-fleet-app/tests/Feature/MaintenanceSchedulerTest.php:23</error>
+      <system-out>Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_condition_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_pool_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_driver_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_vehicle_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_driver_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_status_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = drivers AND indexname = drivers_name_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = drivers AND indexname = drivers_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = requests AND indexname = requests_status_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = requests AND indexname = requests_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = users AND indexname = users_role_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = users AND indexname = users_active_idx)
+</system-out>
+    </testcase>
+    <testcase name="transport_officer_can_view_scheduled_maintenance" file="/Users/abu/Downloads/laravel-fleet-app/tests/Feature/MaintenanceSchedulerTest.php" line="130" class="Tests\Feature\MaintenanceSchedulerTest" classname="Tests.Feature.MaintenanceSchedulerTest" assertions="0" time="0.000000">
+      <error type="Illuminate\Database\QueryException">Tests\Feature\MaintenanceSchedulerTest::transport_officer_can_view_scheduled_maintenance
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 error in index service_provider_work_orders_status_index after drop column: no such column: status (Connection: sqlite, SQL: alter table "service_provider_work_orders" drop column "status")
+
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:824
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:778
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:559
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Blueprint.php:119
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php:618
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php:460
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:361
+/Users/abu/Downloads/laravel-fleet-app/database/migrations/2025_10_01_090353_enhance_service_provider_work_orders_table_for_completion_workflow.php:14
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:514
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:439
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:448
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:250
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php:41
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:809
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:250
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:210
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:137
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:116
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:666
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:109
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:88
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:36
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Util.php:43
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:35
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Container.php:780
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:211
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Command/Command.php:318
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:180
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:68
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:29
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php:81
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:36
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Util.php:43
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:35
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Container.php:780
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:211
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Command/Command.php:318
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:180
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:1074
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:341
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:192
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Application.php:165
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:426
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:450
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:653
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithConsole.php:87
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:101
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:84
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:25
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:207
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:44
+/Users/abu/Downloads/laravel-fleet-app/tests/Feature/MaintenanceSchedulerTest.php:23</error>
+      <system-out>Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_condition_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_pool_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_driver_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_vehicle_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_driver_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_status_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = drivers AND indexname = drivers_name_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = drivers AND indexname = drivers_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = requests AND indexname = requests_status_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = requests AND indexname = requests_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = users AND indexname = users_role_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = users AND indexname = users_active_idx)
+</system-out>
+    </testcase>
+    <testcase name="transport_officer_can_access_maintenance_schedule_page" file="/Users/abu/Downloads/laravel-fleet-app/tests/Feature/MaintenanceSchedulerTest.php" line="41" class="Tests\Feature\MaintenanceSchedulerTest" classname="Tests.Feature.MaintenanceSchedulerTest" assertions="0" time="0.000000">
+      <error type="Illuminate\Database\QueryException">Tests\Feature\MaintenanceSchedulerTest::transport_officer_can_access_maintenance_schedule_page
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 error in index service_provider_work_orders_status_index after drop column: no such column: status (Connection: sqlite, SQL: alter table "service_provider_work_orders" drop column "status")
+
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:824
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:778
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:559
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Blueprint.php:119
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php:618
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php:460
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:361
+/Users/abu/Downloads/laravel-fleet-app/database/migrations/2025_10_01_090353_enhance_service_provider_work_orders_table_for_completion_workflow.php:14
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:514
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:439
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:448
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:250
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php:41
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:809
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:250
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:210
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:137
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:116
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:666
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:109
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:88
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:36
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Util.php:43
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:35
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Container.php:780
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:211
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Command/Command.php:318
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:180
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:68
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:29
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php:81
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:36
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Util.php:43
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:35
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Container.php:780
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:211
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Command/Command.php:318
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:180
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:1074
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:341
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:192
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Application.php:165
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:426
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:450
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:653
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithConsole.php:87
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:101
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:84
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:25
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:207
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:44
+/Users/abu/Downloads/laravel-fleet-app/tests/Feature/MaintenanceSchedulerTest.php:23</error>
+      <system-out>Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_condition_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_pool_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_driver_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_vehicle_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_driver_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_status_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = drivers AND indexname = drivers_name_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = drivers AND indexname = drivers_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = requests AND indexname = requests_status_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = requests AND indexname = requests_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = users AND indexname = users_role_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = users AND indexname = users_active_idx)
+</system-out>
+    </testcase>
+    <testcase name="maintenance_schedule_validates_required_fields" file="/Users/abu/Downloads/laravel-fleet-app/tests/Feature/MaintenanceSchedulerTest.php" line="115" class="Tests\Feature\MaintenanceSchedulerTest" classname="Tests.Feature.MaintenanceSchedulerTest" assertions="0" time="0.000000">
+      <error type="Illuminate\Database\QueryException">Tests\Feature\MaintenanceSchedulerTest::maintenance_schedule_validates_required_fields
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 error in index service_provider_work_orders_status_index after drop column: no such column: status (Connection: sqlite, SQL: alter table "service_provider_work_orders" drop column "status")
+
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:824
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:778
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:559
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Blueprint.php:119
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php:618
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php:460
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:361
+/Users/abu/Downloads/laravel-fleet-app/database/migrations/2025_10_01_090353_enhance_service_provider_work_orders_table_for_completion_workflow.php:14
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:514
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:439
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:448
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:250
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php:41
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:809
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:250
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:210
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:137
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:116
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:666
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:109
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:88
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:36
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Util.php:43
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:35
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Container.php:780
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:211
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Command/Command.php:318
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:180
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:68
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:29
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php:81
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:36
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Util.php:43
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:35
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Container.php:780
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:211
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Command/Command.php:318
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:180
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:1074
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:341
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:192
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Application.php:165
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:426
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:450
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:653
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithConsole.php:87
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:101
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:84
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:25
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:207
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:44
+/Users/abu/Downloads/laravel-fleet-app/tests/Feature/MaintenanceSchedulerTest.php:23</error>
+      <system-out>Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_condition_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_pool_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_driver_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_vehicle_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_driver_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_status_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = drivers AND indexname = drivers_name_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = drivers AND indexname = drivers_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = requests AND indexname = requests_status_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = requests AND indexname = requests_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = users AND indexname = users_role_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = users AND indexname = users_active_idx)
+</system-out>
+    </testcase>
+    <testcase name="maintenance_schedule_page_shows_vehicles_with_urgency_indicators" file="/Users/abu/Downloads/laravel-fleet-app/tests/Feature/MaintenanceSchedulerTest.php" line="58" class="Tests\Feature\MaintenanceSchedulerTest" classname="Tests.Feature.MaintenanceSchedulerTest" assertions="0" time="0.000000">
+      <error type="Illuminate\Database\QueryException">Tests\Feature\MaintenanceSchedulerTest::maintenance_schedule_page_shows_vehicles_with_urgency_indicators
+Illuminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 error in index service_provider_work_orders_status_index after drop column: no such column: status (Connection: sqlite, SQL: alter table "service_provider_work_orders" drop column "status")
+
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:824
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:778
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Connection.php:559
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Blueprint.php:119
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php:618
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php:460
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:361
+/Users/abu/Downloads/laravel-fleet-app/database/migrations/2025_10_01_090353_enhance_service_provider_work_orders_table_for_completion_workflow.php:14
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:514
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:439
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:448
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:250
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php:41
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:809
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:250
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:210
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:137
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:116
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:666
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:109
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:88
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:36
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Util.php:43
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:35
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Container.php:780
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:211
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Command/Command.php:318
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:180
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:68
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:29
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php:81
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:36
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Util.php:43
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:35
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Container/Container.php:780
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:211
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Command/Command.php:318
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Command.php:180
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:1074
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:341
+/Users/abu/Downloads/laravel-fleet-app/vendor/symfony/console/Application.php:192
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Console/Application.php:165
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:426
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:450
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:653
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithConsole.php:87
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:101
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:84
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:25
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:207
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+/Users/abu/Downloads/laravel-fleet-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:44
+/Users/abu/Downloads/laravel-fleet-app/tests/Feature/MaintenanceSchedulerTest.php:23</error>
+      <system-out>Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_condition_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_pool_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_driver_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = vehicles AND indexname = vehicles_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_vehicle_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_driver_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_status_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = assignments AND indexname = assignments_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = drivers AND indexname = drivers_name_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = drivers AND indexname = drivers_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = requests AND indexname = requests_status_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = requests AND indexname = requests_created_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = users AND indexname = users_role_idx)
+Skipped index creation: SQLSTATE[HY000]: General error: 1 no such table: pg_indexes (Connection: sqlite, SQL: SELECT indexname FROM pg_indexes WHERE tablename = users AND indexname = users_active_idx)
+</system-out>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,272 @@
+/* Assignment Dashboard Styles */
+.assignment-dashboard {
+  @apply space-y-6;
+}
+
+/* Assignment Card Styles */
+.assignment-card {
+  @apply transition-all duration-200 hover:shadow-md;
+}
+
+.assignment-card.compact {
+  @apply p-4;
+}
+
+.assignment-card-header {
+  @apply mb-4;
+}
+
+.assignment-card-title {
+  @apply flex items-start justify-between mb-2;
+}
+
+.assignment-card-badges {
+  @apply flex items-center gap-2 flex-wrap;
+}
+
+.assignment-card-subtitle {
+  @apply text-sm text-gray-600;
+}
+
+.assignment-card-content {
+  @apply space-y-3;
+}
+
+.assignment-card-driver {
+  @apply space-y-1;
+}
+
+.assignment-card-dates {
+  @apply space-y-2;
+}
+
+.assignment-date-item {
+  @apply flex items-center gap-2;
+}
+
+.assignment-duration {
+  @apply text-sm text-gray-600;
+}
+
+.assignment-purpose {
+  @apply text-sm;
+}
+
+.assignment-workload {
+  @apply text-sm;
+}
+
+.assignment-card-actions {
+  @apply flex items-center gap-2 pt-4 border-t border-gray-100;
+}
+
+/* Assignment Cards Grid */
+.assignment-cards-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4;
+}
+
+/* Assignment Filters */
+.assignment-filters {
+  @apply space-y-4;
+}
+
+.assignment-filters-header {
+  @apply flex items-center justify-between pb-4 border-b border-gray-100;
+}
+
+.assignment-filters-content {
+  @apply space-y-4;
+}
+
+.assignment-filters-row {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-4;
+}
+
+.assignment-filters-summary {
+  @apply pt-4 border-t border-gray-100;
+}
+
+/* Assignment Table */
+.assignment-table {
+  @apply w-full;
+}
+
+.assignment-vehicle-cell,
+.assignment-driver-cell {
+  @apply space-y-1;
+}
+
+.assignment-actions {
+  @apply flex items-center gap-1;
+}
+
+/* Assignment Statistics */
+.assignment-statistics {
+  @apply space-y-6;
+}
+
+.assignment-statistics.loading {
+  @apply space-y-4;
+}
+
+.assignment-recent-header {
+  @apply flex items-center justify-between mb-4;
+}
+
+.assignment-recent-list {
+  @apply space-y-3;
+}
+
+.assignment-recent-item {
+  @apply flex items-center justify-between p-3 bg-gray-50 rounded-lg;
+}
+
+.assignment-recent-info {
+  @apply space-y-1;
+}
+
+.assignment-recent-status {
+  @apply flex-shrink-0;
+}
+
+.assignment-status-badge {
+  @apply px-2 py-1 text-xs font-medium rounded-full;
+}
+
+.assignment-status-assigned {
+  @apply bg-blue-100 text-blue-800;
+}
+
+.assignment-status-completed {
+  @apply bg-green-100 text-green-800;
+}
+
+.assignment-status-terminated {
+  @apply bg-red-100 text-red-800;
+}
+
+.assignment-status-suspended {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.assignment-status-pending {
+  @apply bg-gray-100 text-gray-800;
+}
+
+/* Create Assignment Styles */
+.create-assignment {
+  @apply space-y-6;
+}
+
+.form-section {
+  @apply space-y-4 pb-6 border-b border-gray-100 last:border-b-0 last:pb-0;
+}
+
+.form-row {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-4;
+}
+
+.form-actions {
+  @apply flex items-center justify-end gap-3 pt-6 border-t border-gray-100;
+}
+
+/* Driver Suggestions */
+.driver-suggestion {
+  @apply p-3 bg-gray-50 rounded-lg cursor-pointer transition-colors hover:bg-blue-50 hover:border-blue-200 border border-transparent;
+}
+
+.driver-suggestion-header {
+  @apply flex items-center justify-between mb-1;
+}
+
+.compatibility-score {
+  @apply text-sm font-medium text-blue-600;
+}
+
+.driver-suggestion-details {
+  @apply space-y-1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .assignment-cards-grid {
+    @apply grid-cols-1;
+  }
+  
+  .assignment-filters-row {
+    @apply grid-cols-1;
+  }
+  
+  .form-row {
+    @apply grid-cols-1;
+  }
+  
+  .assignment-card-title {
+    @apply flex-col items-start gap-2;
+  }
+  
+  .assignment-card-badges {
+    @apply w-full;
+  }
+}
+
+/* SAP Button Icon Variants */
+.sap-btn-icon {
+  @apply inline-flex items-center justify-center p-2 rounded-md border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors;
+}
+
+.sap-btn-icon-sm {
+  @apply p-1.5;
+}
+
+.sap-btn-icon-danger {
+  @apply border-red-300 text-red-700 hover:bg-red-50 focus:ring-red-500;
+}
+
+/* Loading States */
+.assignment-card.loading {
+  @apply animate-pulse;
+}
+
+.assignment-card.loading .assignment-card-content {
+  @apply space-y-3;
+}
+
+.assignment-card.loading .assignment-card-content > * {
+  @apply bg-gray-200 rounded h-4;
+}
+
+/* Status Indicators */
+.assignment-overdue {
+  @apply border-l-4 border-red-500;
+}
+
+.assignment-expiring-soon {
+  @apply border-l-4 border-yellow-500;
+}
+
+.assignment-on-track {
+  @apply border-l-4 border-green-500;
+}
+
+/* Accessibility */
+.assignment-card:focus-within {
+  @apply ring-2 ring-blue-500 ring-offset-2;
+}
+
+.driver-suggestion:focus {
+  @apply outline-none ring-2 ring-blue-500 ring-offset-2;
+}
+
+/* Print Styles */
+@media print {
+  .assignment-card-actions,
+  .assignment-filters,
+  .form-actions {
+    @apply hidden;
+  }
+  
+  .assignment-cards-grid {
+    @apply grid-cols-1;
+  }
+}

@@ -1,0 +1,278 @@
+/* ===== TRANSPORT DASHBOARD BRANDING INTEGRATION ===== */
+/* This file ensures the transport dashboard inherits the same branding system as admin dashboard */
+
+/* ===== TRANSPORT DASHBOARD SPECIFIC CLASSES ===== */
+.transport-metric-card {
+  /* Inherit theme variables for consistent branding */
+  background-color: var(--theme-card-bg) !important;
+  border-color: var(--theme-border-primary) !important;
+  color: var(--theme-text-primary) !important;
+  box-shadow: var(--theme-card-shadow) !important;
+  transition: all 0.2s ease !important;
+}
+
+.transport-metric-card:hover {
+  box-shadow: var(--theme-shadow-md) !important;
+  transform: translateY(-2px) !important;
+  border-color: var(--theme-primary) !important;
+}
+
+.transport-status-card {
+  /* Consistent card styling with admin dashboard */
+  background-color: var(--theme-card-bg) !important;
+  border-color: var(--theme-border-primary) !important;
+  color: var(--theme-text-primary) !important;
+  box-shadow: var(--theme-card-shadow) !important;
+}
+
+.transport-requests-card {
+  /* Consistent card styling with admin dashboard */
+  background-color: var(--theme-card-bg) !important;
+  border-color: var(--theme-border-primary) !important;
+  color: var(--theme-text-primary) !important;
+  box-shadow: var(--theme-card-shadow) !important;
+}
+
+.transport-actions-card {
+  /* Consistent card styling with admin dashboard */
+  background-color: var(--theme-card-bg) !important;
+  border-color: var(--theme-border-primary) !important;
+  color: var(--theme-text-primary) !important;
+  box-shadow: var(--theme-card-shadow) !important;
+}
+
+/* ===== TRANSPORT DASHBOARD THEME INHERITANCE ===== */
+[data-dashboard-type="transport"] {
+  /* Ensure transport dashboard inherits all theme variables */
+  background-color: var(--theme-bg-secondary) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+[data-dashboard-type="transport"] .sap-card {
+  /* Override SAP card styling to use theme variables */
+  background-color: var(--theme-card-bg) !important;
+  border-color: var(--theme-card-border) !important;
+  color: var(--theme-text-primary) !important;
+  box-shadow: var(--theme-card-shadow) !important;
+}
+
+[data-dashboard-type="transport"] .sap-card-header {
+  /* Consistent card header styling */
+  background-color: var(--theme-bg-secondary) !important;
+  border-bottom-color: var(--theme-border-secondary) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+[data-dashboard-type="transport"] .sap-card-title {
+  /* Consistent card title styling */
+  color: var(--theme-text-primary) !important;
+}
+
+[data-dashboard-type="transport"] .sap-card-subtitle {
+  /* Consistent card subtitle styling */
+  color: var(--theme-text-secondary) !important;
+}
+
+/* ===== TRANSPORT DASHBOARD BUTTON CONSISTENCY ===== */
+[data-dashboard-type="transport"] .sap-btn-primary {
+  /* Primary buttons use theme primary color */
+  background-color: var(--theme-primary) !important;
+  color: var(--theme-primary-foreground) !important;
+  border-color: var(--theme-primary) !important;
+}
+
+[data-dashboard-type="transport"] .sap-btn-primary:hover {
+  /* Primary button hover state */
+  background-color: var(--theme-primary-hover) !important;
+  border-color: var(--theme-primary-hover) !important;
+}
+
+[data-dashboard-type="transport"] .sap-btn-secondary {
+  /* Secondary buttons use theme colors */
+  background-color: var(--theme-bg-primary) !important;
+  color: var(--theme-text-primary) !important;
+  border-color: var(--theme-border-primary) !important;
+}
+
+[data-dashboard-type="transport"] .sap-btn-secondary:hover {
+  /* Secondary button hover state */
+  background-color: var(--theme-bg-hover) !important;
+  color: var(--theme-primary) !important;
+  border-color: var(--theme-primary) !important;
+}
+
+/* ===== TRANSPORT DASHBOARD BADGE CONSISTENCY ===== */
+[data-dashboard-type="transport"] .sap-badge.success {
+  /* Success badges use theme success colors */
+  background-color: var(--theme-success-light) !important;
+  color: var(--theme-success) !important;
+  border-color: var(--theme-success) !important;
+}
+
+[data-dashboard-type="transport"] .sap-badge.warning {
+  /* Warning badges use theme warning colors */
+  background-color: var(--theme-warning-light) !important;
+  color: var(--theme-warning) !important;
+  border-color: var(--theme-warning) !important;
+}
+
+[data-dashboard-type="transport"] .sap-badge.error {
+  /* Error badges use theme error colors */
+  background-color: var(--theme-error-light) !important;
+  color: var(--theme-error) !important;
+  border-color: var(--theme-error) !important;
+}
+
+[data-dashboard-type="transport"] .sap-badge.info {
+  /* Info badges use theme info colors */
+  background-color: var(--theme-info-light) !important;
+  color: var(--theme-info) !important;
+  border-color: var(--theme-info) !important;
+}
+
+[data-dashboard-type="transport"] .sap-badge.neutral {
+  /* Neutral badges use theme neutral colors */
+  background-color: var(--theme-bg-tertiary) !important;
+  color: var(--theme-text-tertiary) !important;
+  border-color: var(--theme-border-secondary) !important;
+}
+
+/* ===== TRANSPORT DASHBOARD ALERT CONSISTENCY ===== */
+[data-dashboard-type="transport"] .sap-alert.success {
+  /* Success alerts use theme success colors */
+  background-color: var(--theme-success-light) !important;
+  border-color: var(--theme-success) !important;
+  color: var(--theme-success) !important;
+}
+
+[data-dashboard-type="transport"] .sap-alert.warning {
+  /* Warning alerts use theme warning colors */
+  background-color: var(--theme-warning-light) !important;
+  border-color: var(--theme-warning) !important;
+  color: var(--theme-warning) !important;
+}
+
+[data-dashboard-type="transport"] .sap-alert.error {
+  /* Error alerts use theme error colors */
+  background-color: var(--theme-error-light) !important;
+  border-color: var(--theme-error) !important;
+  color: var(--theme-error) !important;
+}
+
+[data-dashboard-type="transport"] .sap-alert.info {
+  /* Info alerts use theme info colors */
+  background-color: var(--theme-info-light) !important;
+  border-color: var(--theme-info) !important;
+  color: var(--theme-info) !important;
+}
+
+/* ===== TRANSPORT DASHBOARD RESPONSIVE GRID CONSISTENCY ===== */
+[data-dashboard-type="transport"] .sap-responsive-grid-4 {
+  /* Ensure responsive grid uses same patterns as admin */
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sap-space-lg);
+}
+
+[data-dashboard-type="transport"] .sap-responsive-grid-2 {
+  /* Ensure responsive grid uses same patterns as admin */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sap-space-lg);
+}
+
+[data-dashboard-type="transport"] .sap-responsive-quick-actions {
+  /* Ensure quick actions grid uses same patterns as admin */
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sap-space-md);
+}
+
+/* ===== TRANSPORT DASHBOARD RESPONSIVE BEHAVIOR ===== */
+@media (max-width: 1024px) {
+  [data-dashboard-type="transport"] .sap-responsive-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sap-space-md);
+  }
+
+  [data-dashboard-type="transport"] .sap-responsive-quick-actions {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sap-space-md);
+  }
+}
+
+@media (max-width: 768px) {
+  [data-dashboard-type="transport"] .sap-responsive-grid-4 {
+    grid-template-columns: 1fr;
+    gap: var(--sap-space-md);
+  }
+
+  [data-dashboard-type="transport"] .sap-responsive-grid-2 {
+    grid-template-columns: 1fr;
+    gap: var(--sap-space-md);
+  }
+
+  [data-dashboard-type="transport"] .sap-responsive-quick-actions {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sap-space-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  [data-dashboard-type="transport"] .sap-responsive-quick-actions {
+    grid-template-columns: 1fr;
+    gap: var(--sap-space-sm);
+  }
+}
+
+/* ===== TRANSPORT DASHBOARD ACCESSIBILITY ===== */
+[data-dashboard-type="transport"] *:focus-visible {
+  /* Consistent focus styling with admin dashboard */
+  outline: 2px solid var(--theme-primary) !important;
+  outline-offset: 2px !important;
+}
+
+/* ===== TRANSPORT DASHBOARD LOADING STATES ===== */
+[data-dashboard-type="transport"] .loading-state {
+  /* Consistent loading state styling */
+  background-color: var(--theme-bg-secondary) !important;
+  color: var(--theme-text-secondary) !important;
+}
+
+[data-dashboard-type="transport"] .empty-state {
+  /* Consistent empty state styling */
+  background-color: var(--theme-bg-tertiary) !important;
+  color: var(--theme-text-tertiary) !important;
+}
+
+/* ===== TRANSPORT DASHBOARD HOVER STATES ===== */
+[data-dashboard-type="transport"] .clickable:hover {
+  /* Consistent hover states */
+  background-color: var(--theme-bg-hover) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+/* ===== TRANSPORT DASHBOARD DARK MODE SUPPORT ===== */
+@media (prefers-color-scheme: dark) {
+  [data-dashboard-type="transport"] {
+    /* Ensure dark mode support matches admin dashboard */
+    background-color: var(--theme-bg-primary) !important;
+    color: var(--theme-text-primary) !important;
+  }
+}
+
+/* ===== TRANSPORT DASHBOARD PRINT STYLES ===== */
+@media print {
+  [data-dashboard-type="transport"] {
+    /* Consistent print styling with admin dashboard */
+    background-color: white !important;
+    color: black !important;
+  }
+
+  [data-dashboard-type="transport"] .sap-card {
+    /* Print-friendly card styling */
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+  }
+}

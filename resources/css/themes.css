@@ -1,0 +1,668 @@
+/* ===== COMPREHENSIVE THEME SYSTEM ===== */
+/* This file provides complete theme support for the entire application */
+
+/* ===== LIGHT THEME (DEFAULT) ===== */
+:root,
+:root[data-theme='light'],
+.light-theme {
+  /* ===== PRIMARY THEME COLORS ===== */
+  --theme-primary: #0078d4;
+  --theme-primary-hover: #106ebe;
+  --theme-primary-active: #005a9e;
+  --theme-primary-light: rgba(0, 120, 212, 0.1);
+  --theme-primary-foreground: #ffffff;
+
+  /* ===== BACKGROUND COLORS ===== */
+  --theme-bg-primary: #ffffff;
+  --theme-bg-secondary: #f8f9fa;
+  --theme-bg-tertiary: #f1f3f4;
+  --theme-bg-quaternary: #e8e8e8;
+  --theme-bg-hover: #f5f5f5;
+  --theme-bg-active: #e8e8e8;
+  --theme-bg-selected: rgba(0, 120, 212, 0.1);
+  --theme-bg-disabled: #f1f5f9;
+
+  /* ===== TEXT COLORS ===== */
+  --theme-text-primary: #323130;
+  --theme-text-secondary: #605e5c;
+  --theme-text-tertiary: #8a8886;
+  --theme-text-disabled: #a19f9d;
+  --theme-text-inverse: #ffffff;
+  --theme-text-muted: #64748b;
+
+  /* ===== BORDER COLORS ===== */
+  --theme-border-primary: #d1d1d1;
+  --theme-border-secondary: #edebe9;
+  --theme-border-tertiary: #e2e8f0;
+  --theme-border-hover: #c7c7c7;
+  --theme-border-focus: #0078d4;
+  --theme-border-disabled: #f1f5f9;
+
+  /* ===== STATUS COLORS ===== */
+  --theme-success: #107c10;
+  --theme-success-light: rgba(16, 124, 16, 0.1);
+  --theme-success-bg: #f0f9ff;
+  --theme-warning: #ff8c00;
+  --theme-warning-light: rgba(255, 140, 0, 0.1);
+  --theme-warning-bg: #fef3c7;
+  --theme-error: #d13438;
+  --theme-error-light: rgba(209, 52, 56, 0.1);
+  --theme-error-bg: #fef2f2;
+  --theme-info: #0078d4;
+  --theme-info-light: rgba(0, 120, 212, 0.1);
+  --theme-info-bg: #eff6ff;
+
+  /* ===== SHADOWS ===== */
+  --theme-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --theme-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --theme-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --theme-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --theme-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1);
+
+  /* ===== COMPONENT SPECIFIC ===== */
+  --theme-card-bg: #ffffff;
+  --theme-card-border: #e2e8f0;
+  --theme-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  --theme-modal-bg: #ffffff;
+  --theme-modal-overlay: rgba(0, 0, 0, 0.5);
+  --theme-modal-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
+
+  --theme-dropdown-bg: #ffffff;
+  --theme-dropdown-border: #e1e1e1;
+  --theme-dropdown-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+  --theme-input-bg: #ffffff;
+  --theme-input-border: #d1d1d1;
+  --theme-input-focus: #0078d4;
+  --theme-input-placeholder: #8a8886;
+
+  /* ===== SAP SPECIFIC OVERRIDES ===== */
+  --sap-background-color: #ffffff;
+  --sap-background-hover: #f8fafc;
+  --sap-background-disabled: #f1f5f9;
+  --sap-background-selected: rgba(0, 120, 212, 0.1);
+  --sap-border-color: #e2e8f0;
+  --sap-text-disabled: #94a3b8;
+  --sap-text-muted: #64748b;
+}
+
+/* ===== DARK THEME ===== */
+:root[data-theme='dark'],
+.dark-theme {
+  /* ===== PRIMARY THEME COLORS ===== */
+  --theme-primary: #4fc3f7;
+  --theme-primary-hover: #29b6f6;
+  --theme-primary-active: #0288d1;
+  --theme-primary-light: rgba(79, 195, 247, 0.2);
+  --theme-primary-foreground: #1e1e1e;
+
+  /* ===== BACKGROUND COLORS ===== */
+  --theme-bg-primary: #1e1e1e;
+  --theme-bg-secondary: #2d2d2d;
+  --theme-bg-tertiary: #3c3c3c;
+  --theme-bg-quaternary: #4a4a4a;
+  --theme-bg-hover: #404040;
+  --theme-bg-active: #4a4a4a;
+  --theme-bg-selected: rgba(79, 195, 247, 0.2);
+  --theme-bg-disabled: #3c3c3c;
+
+  /* ===== TEXT COLORS ===== */
+  --theme-text-primary: #ffffff;
+  --theme-text-secondary: #e0e0e0;
+  --theme-text-tertiary: #b3b3b3;
+  --theme-text-disabled: #8a8a8a;
+  --theme-text-inverse: #1e1e1e;
+  --theme-text-muted: #9ca3af;
+
+  /* ===== BORDER COLORS ===== */
+  --theme-border-primary: #484848;
+  --theme-border-secondary: #3c3c3c;
+  --theme-border-tertiary: #404040;
+  --theme-border-hover: #5a5a5a;
+  --theme-border-focus: #4fc3f7;
+  --theme-border-disabled: #3c3c3c;
+
+  /* ===== STATUS COLORS ===== */
+  --theme-success: #4caf50;
+  --theme-success-light: rgba(76, 175, 80, 0.2);
+  --theme-success-bg: #1b5e20;
+  --theme-warning: #ff9800;
+  --theme-warning-light: rgba(255, 152, 0, 0.2);
+  --theme-warning-bg: #e65100;
+  --theme-error: #f44336;
+  --theme-error-light: rgba(244, 67, 54, 0.2);
+  --theme-error-bg: #b71c1c;
+  --theme-info: #4fc3f7;
+  --theme-info-light: rgba(79, 195, 247, 0.2);
+  --theme-info-bg: #0277bd;
+
+  /* ===== SHADOWS ===== */
+  --theme-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --theme-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --theme-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+  --theme-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.4);
+  --theme-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.5);
+
+  /* ===== COMPONENT SPECIFIC ===== */
+  --theme-card-bg: #2d2d2d;
+  --theme-card-border: #484848;
+  --theme-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+
+  --theme-modal-bg: #2d2d2d;
+  --theme-modal-overlay: rgba(0, 0, 0, 0.7);
+  --theme-modal-shadow: 0 20px 25px rgba(0, 0, 0, 0.5);
+
+  --theme-dropdown-bg: #2d2d2d;
+  --theme-dropdown-border: #484848;
+  --theme-dropdown-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+  --theme-input-bg: #3c3c3c;
+  --theme-input-border: #484848;
+  --theme-input-focus: #4fc3f7;
+  --theme-input-placeholder: #b3b3b3;
+
+  /* ===== SAP SPECIFIC OVERRIDES ===== */
+  --sap-background-color: #1e1e1e;
+  --sap-background-hover: #404040;
+  --sap-background-disabled: #3c3c3c;
+  --sap-background-selected: rgba(79, 195, 247, 0.2);
+  --sap-border-color: #484848;
+  --sap-text-disabled: #8a8a8a;
+  --sap-text-muted: #b3b3b3;
+}
+
+/* ===== SYSTEM THEME DETECTION ===== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    /* Apply dark theme variables when no explicit theme is set */
+    --theme-primary: #4fc3f7;
+    --theme-primary-hover: #29b6f6;
+    --theme-primary-active: #0288d1;
+    --theme-primary-light: rgba(79, 195, 247, 0.2);
+    --theme-primary-foreground: #1e1e1e;
+
+    --theme-bg-primary: #1e1e1e;
+    --theme-bg-secondary: #2d2d2d;
+    --theme-bg-tertiary: #3c3c3c;
+    --theme-bg-quaternary: #4a4a4a;
+    --theme-bg-hover: #404040;
+    --theme-bg-active: #4a4a4a;
+    --theme-bg-selected: rgba(79, 195, 247, 0.2);
+    --theme-bg-disabled: #3c3c3c;
+
+    --theme-text-primary: #ffffff;
+    --theme-text-secondary: #e0e0e0;
+    --theme-text-tertiary: #b3b3b3;
+    --theme-text-disabled: #8a8a8a;
+    --theme-text-inverse: #1e1e1e;
+    --theme-text-muted: #9ca3af;
+
+    --theme-border-primary: #484848;
+    --theme-border-secondary: #3c3c3c;
+    --theme-border-tertiary: #404040;
+    --theme-border-hover: #5a5a5a;
+    --theme-border-focus: #4fc3f7;
+    --theme-border-disabled: #3c3c3c;
+
+    --theme-success: #4caf50;
+    --theme-warning: #ff9800;
+    --theme-error: #f44336;
+    --theme-info: #4fc3f7;
+
+    --theme-card-bg: #2d2d2d;
+    --theme-card-border: #484848;
+    --theme-dropdown-bg: #2d2d2d;
+    --theme-dropdown-border: #484848;
+    --theme-modal-bg: #2d2d2d;
+    --theme-input-bg: #3c3c3c;
+    --theme-input-border: #484848;
+
+    --sap-background-color: #1e1e1e;
+    --sap-background-hover: #404040;
+    --sap-background-disabled: #3c3c3c;
+    --sap-background-selected: rgba(79, 195, 247, 0.2);
+    --sap-border-color: #484848;
+    --sap-text-disabled: #8a8a8a;
+    --sap-text-muted: #b3b3b3;
+  }
+}
+
+/* ===== GLOBAL THEME APPLICATION ===== */
+
+/* Remove hardcoded black text and use theme variables instead */
+* {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Override the problematic hardcoded colors in app.css */
+body {
+  background-color: var(--theme-bg-primary) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+/* Fix hardcoded text colors */
+div:not(.sap-header):not(.sap-main-content):not(.sap-footer):not(.sap-form-panel),
+span:not(.sap-title):not(.sap-subtitle),
+label:not(.sap-panel-title):not(.sap-panel-subtitle),
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--theme-text-primary) !important;
+}
+
+/* Secondary text elements */
+.text-secondary,
+.text-muted,
+small,
+.small {
+  color: var(--theme-text-secondary) !important;
+}
+
+/* Tertiary/disabled text */
+.text-disabled,
+.text-tertiary {
+  color: var(--theme-text-tertiary) !important;
+}
+
+/* ===== CARD COMPONENTS ===== */
+.card,
+.sap-card,
+.bg-card,
+[class*='bg-card'] {
+  background-color: var(--theme-card-bg) !important;
+  border-color: var(--theme-card-border) !important;
+  box-shadow: var(--theme-card-shadow) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+.card-header {
+  background-color: var(--theme-bg-secondary) !important;
+  border-bottom-color: var(--theme-border-secondary) !important;
+}
+
+/* ===== FORM ELEMENTS ===== */
+input,
+textarea,
+select {
+  background-color: var(--theme-input-bg) !important;
+  border-color: var(--theme-input-border) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--theme-input-placeholder) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--theme-input-focus) !important;
+  box-shadow: 0 0 0 1px var(--theme-input-focus) !important;
+}
+
+/* ===== BUTTON COMPONENTS ===== */
+.btn,
+button {
+  color: var(--theme-text-primary) !important;
+}
+
+.btn-primary,
+.button-primary {
+  background-color: var(--theme-primary) !important;
+  color: var(--theme-primary-foreground) !important;
+  border-color: var(--theme-primary) !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--theme-primary-hover) !important;
+}
+
+.btn-secondary {
+  background-color: var(--theme-bg-secondary) !important;
+  color: var(--theme-text-primary) !important;
+  border-color: var(--theme-border-primary) !important;
+}
+
+.btn-secondary:hover {
+  background-color: var(--theme-bg-hover) !important;
+}
+
+/* ===== MODAL COMPONENTS ===== */
+.modal,
+.modal-container,
+.sap-form-container {
+  background-color: var(--theme-modal-bg) !important;
+  color: var(--theme-text-primary) !important;
+  border-color: var(--theme-border-primary) !important;
+  box-shadow: var(--theme-modal-shadow) !important;
+}
+
+.modal-overlay {
+  background: var(--theme-modal-overlay) !important;
+}
+
+.modal-header,
+.sap-form-header {
+  background-color: var(--theme-bg-secondary) !important;
+  border-bottom-color: var(--theme-border-secondary) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+.modal-title,
+.sap-form-title {
+  color: var(--theme-text-primary) !important;
+}
+
+/* ===== DROPDOWN COMPONENTS ===== */
+.dropdown,
+.dropdown-menu,
+.profile-dropdown-menu {
+  background: var(--theme-dropdown-bg) !important;
+  border: 1px solid var(--theme-dropdown-border) !important;
+  box-shadow: var(--theme-dropdown-shadow) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+.dropdown-item,
+.profile-menu-item {
+  color: var(--theme-text-primary) !important;
+  background: transparent !important;
+}
+
+.dropdown-item:hover,
+.profile-menu-item:hover {
+  background: var(--theme-bg-hover) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+.dropdown-item:active,
+.profile-menu-item:active {
+  background: var(--theme-bg-active) !important;
+}
+
+/* ===== SAP SHELL COMPONENTS ===== */
+.sap-shell {
+  background: var(--theme-bg-secondary) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+.sap-header {
+  background: var(--theme-bg-primary) !important;
+  border-bottom-color: var(--theme-border-secondary) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+.sap-sidebar {
+  background: var(--theme-bg-primary) !important;
+  border-right-color: var(--theme-border-secondary) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+.sap-content {
+  background: var(--theme-bg-secondary) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+/* ===== NAVIGATION COMPONENTS ===== */
+.nav-link {
+  color: var(--theme-text-secondary) !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--theme-text-primary) !important;
+  background: var(--theme-bg-selected) !important;
+}
+
+/* ===== TABLE COMPONENTS ===== */
+table {
+  background: var(--theme-bg-primary) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+th {
+  background: var(--theme-bg-secondary) !important;
+  border-bottom-color: var(--theme-border-primary) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+td {
+  border-bottom-color: var(--theme-border-secondary) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+tr:hover {
+  background: var(--theme-bg-hover) !important;
+}
+
+/* ===== ALERT/STATUS COMPONENTS ===== */
+.alert-success,
+.sap-alert-success {
+  background: var(--theme-success-light) !important;
+  border-color: var(--theme-success) !important;
+  color: var(--theme-success) !important;
+}
+
+.alert-warning,
+.sap-alert-warning {
+  background: var(--theme-warning-light) !important;
+  border-color: var(--theme-warning) !important;
+  color: var(--theme-warning) !important;
+}
+
+.alert-error,
+.sap-alert-error,
+.alert-danger {
+  background: var(--theme-error-light) !important;
+  border-color: var(--theme-error) !important;
+  color: var(--theme-error) !important;
+}
+
+.alert-info,
+.sap-alert-info {
+  background: var(--theme-info-light) !important;
+  border-color: var(--theme-info) !important;
+  color: var(--theme-info) !important;
+}
+
+/* ===== PROFILE DROPDOWN SPECIFIC ===== */
+.profile-section {
+  border-bottom: 1px solid var(--theme-border-secondary) !important;
+}
+
+.section-title {
+  color: var(--theme-text-secondary) !important;
+}
+
+.profile-name-large {
+  color: var(--theme-text-primary) !important;
+}
+
+.profile-email {
+  color: var(--theme-text-secondary) !important;
+}
+
+.profile-role-badge {
+  color: var(--theme-text-tertiary) !important;
+  background: var(--theme-bg-tertiary) !important;
+}
+
+.logout-item {
+  color: var(--theme-error) !important;
+}
+
+.logout-item:hover {
+  background: var(--theme-error-light) !important;
+  color: var(--theme-error) !important;
+}
+
+.menu-item-badge {
+  color: var(--theme-text-tertiary) !important;
+  background: var(--theme-bg-tertiary) !important;
+}
+
+/* ===== THEME SELECTOR STYLING ===== */
+.theme-options {
+  display: flex !important;
+  gap: 4px !important;
+  border: 1px solid var(--theme-border-primary) !important;
+  border-radius: 6px !important;
+  padding: 2px !important;
+  background: var(--theme-bg-secondary) !important;
+}
+
+.theme-option {
+  padding: 6px !important;
+  border: none !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  color: var(--theme-text-secondary) !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.2s ease !important;
+}
+
+.theme-option:hover {
+  background: var(--theme-bg-hover) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+.theme-option.active {
+  background: var(--theme-primary) !important;
+  color: var(--theme-primary-foreground) !important;
+}
+
+/* ===== ACCESSIBILITY & PERFORMANCE ===== */
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --theme-border-primary: currentColor;
+    --theme-border-secondary: currentColor;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Focus visible improvements */
+*:focus-visible {
+  outline: 2px solid var(--theme-primary) !important;
+  outline-offset: 2px !important;
+}
+
+/* Scrollbar theming */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--theme-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--theme-border-primary);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-border-hover);
+}
+
+/* Selection theming */
+::selection {
+  background: var(--theme-primary-light);
+  color: var(--theme-text-primary);
+}
+
+/* ===== OVERRIDE EXISTING PROBLEMATIC STYLES ===== */
+
+/* Override hardcoded government theme colors */
+.government-watermark {
+  background: var(--theme-bg-tertiary) !important;
+}
+
+/* Override brand colors to use theme variables */
+.brand-primary {
+  background-color: var(--theme-primary) !important;
+  color: var(--theme-primary-foreground) !important;
+}
+
+.brand-secondary {
+  background-color: var(--theme-bg-secondary) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+/* Fix any remaining hardcoded colors */
+.bg-white {
+  background-color: var(--theme-bg-primary) !important;
+}
+
+.text-black {
+  color: var(--theme-text-primary) !important;
+}
+
+.text-gray-500,
+.text-gray-600 {
+  color: var(--theme-text-secondary) !important;
+}
+
+.text-gray-400 {
+  color: var(--theme-text-tertiary) !important;
+}
+
+.border-gray-200,
+.border-gray-300 {
+  border-color: var(--theme-border-primary) !important;
+}
+
+/* Ensure all form fields are properly themed */
+.sap-form-field input,
+.sap-form-field textarea,
+.sap-form-field select {
+  background: var(--theme-input-bg) !important;
+  color: var(--theme-text-primary) !important;
+  border-color: var(--theme-input-border) !important;
+}
+
+.sap-form-label {
+  color: var(--theme-text-primary) !important;
+}
+
+/* Dashboard specific overrides */
+.admin-card,
+[data-admin-page] .bg-card,
+[data-admin-page] [class*='bg-card'] {
+  background-color: var(--theme-card-bg) !important;
+  border: 1px solid var(--theme-card-border) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+/* Fleet card theming */
+.fleet-card {
+  background: var(--theme-card-bg) !important;
+  border-color: var(--theme-card-border) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+.fleet-card:hover {
+  box-shadow: var(--theme-shadow-md) !important;
+}

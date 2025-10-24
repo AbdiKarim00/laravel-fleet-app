@@ -1,0 +1,488 @@
+<?php
+
+namespace App\Console\Commands;
+
+use Illuminate\Console\Command;
+use App\Services\ConversionValidator;
+use App\Services\TestSuiteRunner;
+use App\Services\PostConversionMonitor;
+use App\Services\DocumentationUpdater;
+use Illuminate\Support\Facades\File;
+
+class ValidateConversionCommand extends Command
+{
+    /**
+     * The name and signature of the console command.
+     */
+    protected $signature = 'conversion:validate 
+                            {--report-format=json : Output format (json, html, text)}
+                            {--save-report : Save report to file}
+                            {--run-tests : Run complete test suite}
+                            {--update-docs : Update documentation}';
+
+    /**
+     * The console command description.
+     */
+    protected $description = 'Run comprehensive validation of single-tenant conversion';
+
+    public function __construct(
+        private ConversionValidator $validator,
+        private TestSuiteRunner $testRunner,
+        private PostConversionMonitor $monitor,
+        private DocumentationUpdater $docUpdater
+    ) {
+        parent::__construct();
+    }
+
+    /**
+     * Execute the console command.
+     */
+    public function handle(): int
+    {
+        $this->info('🚀 Starting comprehensive single-tenant conversion validation...');
+        $this->newLine();
+
+        $startTime = microtime(true);
+        $results = [];
+
+        // Run conversion validation
+        $this->info('📋 Running conversion validation...');
+        $validationReport = $this->validator->validateConversion();
+        $results['validation'] = $validationReport;
+        
+        $this->displayValidationSummary($validationReport);
+
+        // Run test suite if requested
+        if ($this->option('run-tests')) {
+            $this->info('🧪 Running complete test suite...');
+            $testReport = $this->testRunner->runCompleteTestSuite();
+            $results['tests'] = $testReport;
+            
+            $this->displayTestSummary($testReport);
+        }
+
+        // Generate monitoring dashboard data
+        $this->info('📊 Generating monitoring dashboard data...');
+        $monitoringData = $this->monitor->generateDashboardData();
+        $results['monitoring'] = $monitoringData;
+        
+        $this->displayMonitoringSummary($monitoringData);
+
+        // Update documentation if requested
+        if ($this->option('update-docs')) {
+            $this->info('📚 Updating documentation...');
+            $docUpdates = $this->docUpdater->updateDocumentation();
+            $results['documentation'] = $docUpdates;
+            
+            $this->displayDocumentationSummary($docUpdates);
+        }
+
+        $endTime = microtime(true);
+        $totalTime = round($endTime - $startTime, 2);
+
+        // Generate final report
+        $finalReport = $this->generateFinalReport($results, $totalTime);
+
+        // Save report if requested
+        if ($this->option('save-report')) {
+            $this->saveReport($finalReport);
+        }
+
+        // Display final summary
+        $this->displayFinalSummary($finalReport);
+
+        // Return appropriate exit code
+        return $this->determineExitCode($finalReport);
+    }
+
+    /**
+     * Display validation summary
+     */
+    private function displayValidationSummary(array $report): void
+    {
+        $this->newLine();
+        $this->line('📋 <info>Validation Summary</info>');
+        $this->line('─────────────────────');
+        
+        $status = $report['status'] === 'passed' ? '✅' : '❌';
+        $this->line("Status: {$status} " . strtoupper($report['status']));
+        $this->line("Total Checks: {$report['summary']['total_checks']}");
+        $this->line("Passed: <info>{$report['summary']['passed']}</info>");
+        
+        if ($report['summary']['warnings'] > 0) {
+            $this->line("Warnings: <comment>{$report['summary']['warnings']}</comment>");
+        }
+        
+        if ($report['summary']['errors'] > 0) {
+            $this->line("Errors: <error>{$report['summary']['errors']}</error>");
+        }
+        
+        $this->line("Success Rate: {$report['summary']['success_rate']}%");
+
+        // Display errors if any
+        if (!empty($report['errors'])) {
+            $this->newLine();
+            $this->error('❌ Validation Errors:');
+            foreach ($report['errors'] as $error) {
+                $this->line("  • {$error}");
+            }
+        }
+
+        // Display warnings if any
+        if (!empty($report['warnings'])) {
+            $this->newLine();
+            $this->warn('⚠️  Validation Warnings:');
+            foreach ($report['warnings'] as $warning) {
+                $this->line("  • {$warning}");
+            }
+        }
+    }
+
+    /**
+     * Display test summary
+     */
+    private function displayTestSummary(array $report): void
+    {
+        $this->newLine();
+        $this->line('🧪 <info>Test Suite Summary</info>');
+        $this->line('─────────────────────');
+        
+        $status = $report['status'] === 'passed' ? '✅' : '❌';
+        $this->line("Status: {$status} " . strtoupper($report['status']));
+        $this->line("Total Suites: {$report['summary']['total_suites']}");
+        $this->line("Passed: <info>{$report['summary']['passed_suites']}</info>");
+        
+        if ($report['summary']['failed_suites'] > 0) {
+            $this->line("Failed: <error>{$report['summary']['failed_suites']}</error>");
+        }
+        
+        $this->line("Success Rate: {$report['summary']['success_rate']}%");
+        $this->line("Execution Time: {$report['summary']['execution_time']}s");
+
+        // Display failed tests if any
+        if (!empty($report['failed_tests'])) {
+            $this->newLine();
+            $this->error('❌ Failed Test Suites:');
+            foreach ($report['failed_tests'] as $suite => $error) {
+                $this->line("  • {$suite}: " . substr($error, 0, 100) . '...');
+            }
+        }
+    }
+
+    /**
+     * Display monitoring summary
+     */
+    private function displayMonitoringSummary(array $data): void
+    {
+        $this->newLine();
+        $this->line('📊 <info>System Health Summary</info>');
+        $this->line('─────────────────────');
+        
+        $healthStatus = $data['system_health']['overall_status'] ?? 'unknown';
+        $statusIcon = $healthStatus === 'healthy' ? '✅' : '❌';
+        $this->line("System Health: {$statusIcon} " . strtoupper($healthStatus));
+        
+        if (isset($data['performance_metrics']['average_response_time'])) {
+            $responseTime = $data['performance_metrics']['average_response_time'];
+            $this->line("Average Response Time: {$responseTime}ms");
+        }
+        
+        if (isset($data['system_health']['memory_usage']['used_mb'])) {
+            $memoryUsage = $data['system_health']['memory_usage']['used_mb'];
+            $this->line("Memory Usage: {$memoryUsage}MB");
+        }
+
+        // Display alerts if any
+        if (!empty($data['alerts'])) {
+            $this->newLine();
+            $this->warn('⚠️  Active Alerts:');
+            foreach ($data['alerts'] as $alert) {
+                $icon = $alert['type'] === 'error' ? '❌' : '⚠️';
+                $this->line("  {$icon} {$alert['message']}");
+            }
+        }
+    }
+
+    /**
+     * Display documentation summary
+     */
+    private function displayDocumentationSummary(array $updates): void
+    {
+        $this->newLine();
+        $this->line('📚 <info>Documentation Updates</info>');
+        $this->line('─────────────────────');
+        
+        foreach ($updates as $type => $result) {
+            $status = $result['status'] === 'updated' || $result['status'] === 'created' ? '✅' : '⚠️';
+            $this->line("{$status} " . ucfirst($type) . ": {$result['status']}");
+            
+            if (isset($result['path'])) {
+                $this->line("    Path: {$result['path']}");
+            }
+        }
+    }
+
+    /**
+     * Generate final report
+     */
+    private function generateFinalReport(array $results, float $totalTime): array
+    {
+        $overallStatus = 'passed';
+        $criticalIssues = [];
+        $warnings = [];
+        $recommendations = [];
+
+        // Check validation status
+        if (isset($results['validation'])) {
+            if ($results['validation']['status'] === 'failed') {
+                $overallStatus = 'failed';
+                $criticalIssues = array_merge($criticalIssues, $results['validation']['errors']);
+            }
+            $warnings = array_merge($warnings, $results['validation']['warnings'] ?? []);
+            $recommendations = array_merge($recommendations, $results['validation']['recommendations'] ?? []);
+        }
+
+        // Check test status
+        if (isset($results['tests'])) {
+            if ($results['tests']['status'] === 'failed') {
+                $overallStatus = 'failed';
+                foreach ($results['tests']['failed_tests'] as $suite => $error) {
+                    $criticalIssues[] = "Test suite '{$suite}' failed";
+                }
+            }
+            $recommendations = array_merge($recommendations, $results['tests']['recommendations'] ?? []);
+        }
+
+        // Check monitoring alerts
+        if (isset($results['monitoring']['alerts'])) {
+            foreach ($results['monitoring']['alerts'] as $alert) {
+                if ($alert['severity'] === 'high') {
+                    $criticalIssues[] = $alert['message'];
+                } else {
+                    $warnings[] = $alert['message'];
+                }
+            }
+        }
+
+        return [
+            'overall_status' => $overallStatus,
+            'execution_time' => $totalTime,
+            'critical_issues' => $criticalIssues,
+            'warnings' => $warnings,
+            'recommendations' => array_unique($recommendations),
+            'results' => $results,
+            'timestamp' => now(),
+            'summary' => [
+                'validation_passed' => isset($results['validation']) ? $results['validation']['status'] === 'passed' : false,
+                'tests_passed' => isset($results['tests']) ? $results['tests']['status'] === 'passed' : true,
+                'system_healthy' => isset($results['monitoring']) ? $results['monitoring']['system_health']['overall_status'] === 'healthy' : true,
+                'docs_updated' => isset($results['documentation']) ? true : false
+            ]
+        ];
+    }
+
+    /**
+     * Save report to file
+     */
+    private function saveReport(array $report): void
+    {
+        $format = $this->option('report-format');
+        $timestamp = now()->format('Y-m-d_H-i-s');
+        
+        switch ($format) {
+            case 'html':
+                $content = $this->generateHtmlReport($report);
+                $filename = "conversion-validation-report-{$timestamp}.html";
+                break;
+            case 'text':
+                $content = $this->generateTextReport($report);
+                $filename = "conversion-validation-report-{$timestamp}.txt";
+                break;
+            default:
+                $content = json_encode($report, JSON_PRETTY_PRINT);
+                $filename = "conversion-validation-report-{$timestamp}.json";
+        }
+
+        $reportPath = storage_path("logs/{$filename}");
+        File::put($reportPath, $content);
+        
+        $this->info("📄 Report saved to: {$reportPath}");
+    }
+
+    /**
+     * Generate HTML report
+     */
+    private function generateHtmlReport(array $report): string
+    {
+        $status = $report['overall_status'];
+        $statusColor = $status === 'passed' ? '#28a745' : '#dc3545';
+        $statusIcon = $status === 'passed' ? '✅' : '❌';
+
+        $html = "<!DOCTYPE html>
+<html>
+<head>
+    <title>Single-Tenant Conversion Validation Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        .header { background: #f8f9fa; padding: 20px; border-radius: 5px; margin-bottom: 20px; }
+        .status { font-size: 24px; font-weight: bold; color: {$statusColor}; }
+        .section { margin: 20px 0; padding: 15px; border-left: 4px solid #007bff; background: #f8f9fa; }
+        .success { color: #28a745; }
+        .warning { color: #ffc107; }
+        .error { color: #dc3545; }
+        .metric { display: inline-block; margin: 10px 20px 10px 0; padding: 10px; background: #e9ecef; border-radius: 3px; }
+        ul { margin: 10px 0; }
+        li { margin: 5px 0; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class='header'>
+        <h1>Single-Tenant Conversion Validation Report</h1>
+        <div class='status'>{$statusIcon} " . strtoupper($status) . "</div>
+        <p><strong>Generated:</strong> {$report['timestamp']}</p>
+        <p><strong>Execution Time:</strong> {$report['execution_time']} seconds</p>
+    </div>";
+
+        // Summary section
+        $html .= "<div class='section'>
+            <h2>Summary</h2>
+            <div class='metric'>Validation: " . ($report['summary']['validation_passed'] ? '✅ Passed' : '❌ Failed') . "</div>
+            <div class='metric'>Tests: " . ($report['summary']['tests_passed'] ? '✅ Passed' : '❌ Failed') . "</div>
+            <div class='metric'>System Health: " . ($report['summary']['system_healthy'] ? '✅ Healthy' : '❌ Issues') . "</div>
+            <div class='metric'>Documentation: " . ($report['summary']['docs_updated'] ? '✅ Updated' : '⚠️ Not Updated') . "</div>
+        </div>";
+
+        // Critical issues
+        if (!empty($report['critical_issues'])) {
+            $html .= "<div class='section'>
+                <h2 class='error'>❌ Critical Issues</h2>
+                <ul>";
+            foreach ($report['critical_issues'] as $issue) {
+                $html .= "<li class='error'>{$issue}</li>";
+            }
+            $html .= "</ul></div>";
+        }
+
+        // Warnings
+        if (!empty($report['warnings'])) {
+            $html .= "<div class='section'>
+                <h2 class='warning'>⚠️ Warnings</h2>
+                <ul>";
+            foreach ($report['warnings'] as $warning) {
+                $html .= "<li class='warning'>{$warning}</li>";
+            }
+            $html .= "</ul></div>";
+        }
+
+        // Recommendations
+        if (!empty($report['recommendations'])) {
+            $html .= "<div class='section'>
+                <h2>💡 Recommendations</h2>
+                <ul>";
+            foreach ($report['recommendations'] as $recommendation) {
+                $html .= "<li>{$recommendation}</li>";
+            }
+            $html .= "</ul></div>";
+        }
+
+        $html .= "</body></html>";
+
+        return $html;
+    }
+
+    /**
+     * Generate text report
+     */
+    private function generateTextReport(array $report): string
+    {
+        $text = "SINGLE-TENANT CONVERSION VALIDATION REPORT\n";
+        $text .= str_repeat('=', 50) . "\n\n";
+        
+        $text .= "Status: " . strtoupper($report['overall_status']) . "\n";
+        $text .= "Generated: {$report['timestamp']}\n";
+        $text .= "Execution Time: {$report['execution_time']} seconds\n\n";
+
+        $text .= "SUMMARY\n";
+        $text .= str_repeat('-', 20) . "\n";
+        $text .= "Validation: " . ($report['summary']['validation_passed'] ? 'PASSED' : 'FAILED') . "\n";
+        $text .= "Tests: " . ($report['summary']['tests_passed'] ? 'PASSED' : 'FAILED') . "\n";
+        $text .= "System Health: " . ($report['summary']['system_healthy'] ? 'HEALTHY' : 'ISSUES') . "\n";
+        $text .= "Documentation: " . ($report['summary']['docs_updated'] ? 'UPDATED' : 'NOT UPDATED') . "\n\n";
+
+        if (!empty($report['critical_issues'])) {
+            $text .= "CRITICAL ISSUES\n";
+            $text .= str_repeat('-', 20) . "\n";
+            foreach ($report['critical_issues'] as $issue) {
+                $text .= "- {$issue}\n";
+            }
+            $text .= "\n";
+        }
+
+        if (!empty($report['warnings'])) {
+            $text .= "WARNINGS\n";
+            $text .= str_repeat('-', 20) . "\n";
+            foreach ($report['warnings'] as $warning) {
+                $text .= "- {$warning}\n";
+            }
+            $text .= "\n";
+        }
+
+        if (!empty($report['recommendations'])) {
+            $text .= "RECOMMENDATIONS\n";
+            $text .= str_repeat('-', 20) . "\n";
+            foreach ($report['recommendations'] as $recommendation) {
+                $text .= "- {$recommendation}\n";
+            }
+            $text .= "\n";
+        }
+
+        return $text;
+    }
+
+    /**
+     * Display final summary
+     */
+    private function displayFinalSummary(array $report): void
+    {
+        $this->newLine(2);
+        $this->line('🎯 <info>Final Validation Summary</info>');
+        $this->line(str_repeat('═', 50));
+        
+        $status = $report['overall_status'];
+        $statusIcon = $status === 'passed' ? '✅' : '❌';
+        $statusColor = $status === 'passed' ? 'info' : 'error';
+        
+        $this->line("Overall Status: {$statusIcon} <{$statusColor}>" . strtoupper($status) . "</{$statusColor}>");
+        $this->line("Execution Time: {$report['execution_time']} seconds");
+        
+        $this->newLine();
+        $this->line('Component Status:');
+        $this->line("  Validation: " . ($report['summary']['validation_passed'] ? '✅ Passed' : '❌ Failed'));
+        $this->line("  Tests: " . ($report['summary']['tests_passed'] ? '✅ Passed' : '❌ Failed'));
+        $this->line("  System Health: " . ($report['summary']['system_healthy'] ? '✅ Healthy' : '❌ Issues'));
+        $this->line("  Documentation: " . ($report['summary']['docs_updated'] ? '✅ Updated' : '⚠️ Not Updated'));
+
+        if ($status === 'passed') {
+            $this->newLine();
+            $this->info('🎉 Single-tenant conversion validation completed successfully!');
+            $this->info('✨ The system is ready for production use.');
+        } else {
+            $this->newLine();
+            $this->error('❌ Validation failed. Please address the issues above before proceeding.');
+            $this->warn('📋 Review the detailed report for specific action items.');
+        }
+
+        $this->newLine();
+        $this->line('📊 For ongoing monitoring, check the post-conversion dashboard.');
+        $this->line('📚 Updated documentation is available in the docs/ directory.');
+    }
+
+    /**
+     * Determine exit code based on results
+     */
+    private function determineExitCode(array $report): int
+    {
+        return $report['overall_status'] === 'passed' ? 0 : 1;
+    }
+}
